@@ -8,34 +8,6 @@ import (
 	"strconv"
 )
 
-/*func main() {
-
-	var numbers []float64
-
-	start := 0
-	end := 0
-
-	reader := bufio.NewScanner(os.Stdin)
-
-	for reader.Scan() {
-		number, _ := strconv.Atoi(reader.Text())
-		numbers = append(numbers, float64(number))
-
-		if len(numbers) <= 10 {
-			start = number - 100
-			end = number + 100
-		} else {
-			average := Average(numbers)
-			std := StandardDeviation(numbers, average)
-			start = int(math.Round(average) - (math.Round(1.28*std)))
-			end = int(average) + int(math.Round(1.28*std))
-		}
-	}
-
-	fmt.Printf("%d %d", start, end)
-
-}*/
-
 func main() {
 	var numbers []float64
 	debut := 0
@@ -43,6 +15,15 @@ func main() {
 	reader := bufio.NewScanner(os.Stdin)
 	for reader.Scan() {
 		nbr, _ := strconv.Atoi(reader.Text())
+
+		testAverage := int(math.Round(Average(numbers)))
+
+		if int(math.Abs(float64(nbr))) > testAverage + 10000 {
+			if len(numbers) > 0 {
+				nbr = testAverage
+			}
+		}
+
 		numbers = append(numbers, float64(nbr))
 		if len(numbers) <= 10 {
 			debut = int(nbr) - 100
